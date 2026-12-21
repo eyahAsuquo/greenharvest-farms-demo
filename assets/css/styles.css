@@ -514,7 +514,8 @@ body.cart-open{overflow:hidden}
 .quote .stars{display:flex;gap:.15rem}
 .value .icon{color:var(--green-800);line-height:0}
 .info-list li{display:flex;align-items:flex-start;gap:.65rem}
-.icon-info{flex:none;color:var(--green-800);margin-top:.15rem}
+.icon-info{flex:none;color:#fff;margin-top:.15rem}
+.info-card .icon-info{color:#fff}
 .cart-empty .big{color:var(--green-700);line-height:0}
 .cart-close{display:grid;place-items:center}
 .mq-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green-800);
@@ -549,7 +550,11 @@ body.cart-open{overflow:hidden}
   .main-nav .nav-cta{margin-top:1rem;text-align:center;padding:.75rem 1.2rem;font-size:.95rem}
   .cart-btn{margin-left:0}
 }
+/* Asuquo's directive: the hero slider auto-scrolls unconditionally,
+   including under prefers-reduced-motion — keep its transition and
+   progress bar alive even though other motion is reduced. */
 @media (prefers-reduced-motion:reduce){
-  .hero-track{transition:none}
-  .hero-progress{display:none}
+  .hero-track{transition:transform .8s cubic-bezier(.22,.9,.3,1) !important}
+  .hero-progress{display:block}
+  .hero-progress span.run{animation:heroProgress 4s linear forwards !important}
 }

@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=4">
+<link rel="stylesheet" href="assets/css/styles.css?v=5">
 <style>
 /* Critical hero slider structure: inline so a stale cached stylesheet
    can never stack all 4 slides as full images down the page. */
@@ -203,6 +203,90 @@
 <p>© <span id="year">2026</span> GreenHarvest Farms. All rights reserved.</p>
 <p>Photos: Unsplash</p>
 </div></div></footer>
-<script src="assets/js/main.js?v=4"></script>
+<script>
+/* Hero slider autoplay — inline and unconditional (Asuquo's directive):
+   advances every 4s regardless of reduced-motion, hover, or main.js. */
+(function () {
+  var hero = document.querySelector(".hero");
+  var track = document.getElementById("hero-track");
+  var slides = document.querySelectorAll(".hero-slide");
+  var dots = document.querySelectorAll(".hero-dot");
+  var bar = document.getElementById("hero-progress-bar");
+  if (!hero || !track || slides.length < 2) return;
+  var MS = 4000, current = 0, timer = null;
+  var clone = slides[0].cloneNode(true);
+  clone.classList.remove("is-active");
+  clone.setAttribute("aria-hidden", "true");
+  track.appendChild(clone);
+  function progress() {
+    if (!bar) return;
+    bar.classList.remove("run");
+    void bar.offsetWidth;
+    bar.classList.add("run");
+  }
+  function show(index) {
+    if (index >= slides.length) {
+      current = 0;
+      track.style.transform = "translateX(-" + slides.length * 100 + "%)";
+      setTimeout(function () {
+        track.style.transition = "none";
+        track.style.transform = "translateX(0%)";
+        void track.offsetWidth;
+        track.style.transition = "";
+      }, 850);
+    } else if (index < 0) {
+      current = slides.length - 1;
+      track.style.transition = "none";
+      track.style.transform = "translateX(-" + slides.length * 100 + "%)";
+      void track.offsetWidth;
+      track.style.transition = "";
+      track.style.transform = "translateX(-" + current * 100 + "%)";
+    } else {
+      current = index;
+      track.style.transform = "translateX(-" + current * 100 + "%)";
+    }
+    for (var i = 0; i < slides.length; i++) {
+      var active = i === current;
+      slides[i].classList.toggle("is-active", active);
+      if (active) slides[i].removeAttribute("aria-hidden");
+      else slides[i].setAttribute("aria-hidden", "true");
+    }
+    for (var j = 0; j < dots.length; j++) {
+      var dActive = j === current;
+      dots[j].classList.toggle("is-active", dActive);
+      if (dActive) dots[j].setAttribute("aria-current", "true");
+      else dots[j].removeAttribute("aria-current");
+    }
+    progress();
+  }
+  function restart() {
+    if (timer) clearInterval(timer);
+    timer = setInterval(function () { show(current + 1); }, MS);
+    progress();
+  }
+  var prev = hero.querySelector("[data-slide-prev]");
+  var next = hero.querySelector("[data-slide-next]");
+  if (prev) prev.addEventListener("click", function () { show(current - 1); restart(); });
+  if (next) next.addEventListener("click", function () { show(current + 1); restart(); });
+  for (var k = 0; k < dots.length; k++) {
+    (function (dot) {
+      dot.addEventListener("click", function () {
+        show(parseInt(dot.getAttribute("data-slide-to"), 10) || 0);
+        restart();
+      });
+    })(dots[k]);
+  }
+  hero.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { show(current - 1); restart(); }
+    if (e.key === "ArrowRight") { show(current + 1); restart(); }
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) restart();
+  });
+  show(0);
+  restart();
+})();
+</script>
+<script src="assets/js/main.js?v=5"></script>
 </body>
 </html>

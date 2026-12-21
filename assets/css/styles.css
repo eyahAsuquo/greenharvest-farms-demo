@@ -154,7 +154,7 @@ p{margin:0 0 1rem}
 .check-list{list-style:none;margin:1.2rem 0 1.8rem;padding:0;display:grid;gap:.7rem}
 .check-list li{padding-left:2rem;position:relative}
 .check-list li::before{
-  content:"✓";position:absolute;left:0;top:.05rem;width:1.35rem;height:1.35rem;
+  content:"";position:absolute;left:0;top:.05rem;width:1.35rem;height:1.35rem;
   background:var(--green-100);color:var(--green-800);border-radius:50%;
   display:grid;place-items:center;font-size:.8rem;font-weight:800;
 }
@@ -490,3 +490,66 @@ body.cart-open{overflow:hidden}
   .card:hover .card-media img,.gallery-main:hover img{transform:none}
 }
 .cart-count[hidden]{display:none}
+
+/* ---------- Revision v4: header cluster, real icons, sliding hero ---------- */
+/* Header: logo left; nav + CTA + cart grouped together at the right */
+.header-inner{justify-content:flex-start;gap:1.25rem;padding-block:.55rem}
+.site-header.scrolled .header-inner{padding-block:.4rem}
+.logo{margin-right:auto;gap:.55rem}
+.logo-mark{width:38px;height:38px;font-size:1.15rem}
+.logo-text{font-size:1.12rem}
+.logo-text small{font-size:.6rem}
+.main-nav{order:2;gap:1.25rem}
+.main-nav ul{gap:1.35rem}
+.main-nav a.nav-link{font-size:.92rem;font-weight:600;padding-block:.3rem;border-bottom-width:2px}
+.nav-cta{padding:.52rem 1.05rem;font-size:.9rem}
+.cart-btn{order:3;margin-left:0;width:42px;height:42px;border-width:1.5px}
+.nav-toggle{order:4;width:42px;height:42px;padding:0;border-width:1.5px;border-radius:50%;
+  place-items:center;color:var(--green-900);background:var(--white)}
+.nav-toggle .icon-close{display:none}
+.nav-toggle[aria-expanded="true"] .icon-menu{display:none}
+.nav-toggle[aria-expanded="true"] .icon-close{display:block}
+.icon-inline{vertical-align:-3px;margin-left:.15rem}
+.toast .icon-inline{margin:0 .35rem 0 0;vertical-align:-4px;color:#f6c98a}
+.quote .stars{display:flex;gap:.15rem}
+.value .icon{color:var(--green-800);line-height:0}
+.info-list li{display:flex;align-items:flex-start;gap:.65rem}
+.icon-info{flex:none;color:var(--green-800);margin-top:.15rem}
+.cart-empty .big{color:var(--green-700);line-height:0}
+.cart-close{display:grid;place-items:center}
+.mq-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green-800);
+  margin:0 .9rem;vertical-align:middle}
+.check-list li::before{content:"";
+  background:var(--green-100) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231e4d36' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/13px no-repeat}
+
+/* Hero: horizontal sliding track (auto-scrolls every 4s) */
+.hero-slider{overflow:hidden}
+.hero-track{display:flex;height:100%;transition:transform .8s cubic-bezier(.22,.9,.3,1);will-change:transform}
+.hero-slide{position:relative;inset:auto;flex:0 0 100%;opacity:1;pointer-events:auto;overflow:hidden}
+.hero-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-slide.is-active img{animation:kenburns 4.6s ease forwards}
+.hero-arrow{width:42px;height:42px;font-size:1rem}
+.hero-progress{margin-top:1.1rem;width:min(220px,60%);height:3px;border-radius:999px;
+  background:rgba(255,255,255,.28);overflow:hidden}
+.hero-progress span{display:block;height:100%;width:0;background:#f6c98a;border-radius:999px}
+.hero-progress span.run{animation:heroProgress 4s linear forwards}
+@keyframes heroProgress{from{width:0}to{width:100%}}
+
+/* Tablet/mobile: logo left, cart + hamburger together at right */
+@media (max-width:900px){
+  .header-inner{gap:.6rem}
+  .nav-toggle{display:grid}
+  .main-nav{display:none;position:absolute;top:100%;left:0;right:0;
+    background:var(--cream);border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;gap:0;padding:.6rem 1.25rem 1.2rem;
+    box-shadow:var(--shadow)}
+  .main-nav.open{display:flex}
+  .main-nav ul{flex-direction:column;gap:0}
+  .main-nav a.nav-link{display:block;font-size:1rem;padding:.75rem 0;border-bottom:1px solid var(--line)}
+  .main-nav .nav-cta{margin-top:1rem;text-align:center;padding:.75rem 1.2rem;font-size:.95rem}
+  .cart-btn{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-track{transition:none}
+  .hero-progress{display:none}
+}

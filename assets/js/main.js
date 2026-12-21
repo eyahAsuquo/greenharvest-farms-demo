@@ -100,18 +100,58 @@
     });
   });
 
-  // Hero image slider (index.html): 4 agriculture slides, crossfade.
+  // Hero image slider (index.html): 4 agriculture slides on a sliding
+  // track, auto-scrolling every 4s. No hover/focus pause (Asuquo wants it
+  // scrolling automatically); pauses only when the tab is hidden, and the
+  // timer restarts after manual control use. Reduced motion: no auto-play.
   var hero = document.querySelector(".hero");
+  var track = document.getElementById("hero-track");
   var slides = document.querySelectorAll(".hero-slide");
   var dots = document.querySelectorAll(".hero-dot");
-  if (hero && slides.length > 1) {
+  var progressBar = document.getElementById("hero-progress-bar");
+  if (hero && track && slides.length > 1) {
+    var SLIDE_MS = 4000;
     var current = 0;
+    // Clone of slide 1 at the end so the loop scrolls forward seamlessly
+    // instead of rewinding backwards through every slide.
+    var clone = slides[0].cloneNode(true);
+    clone.classList.remove("is-active");
+    clone.setAttribute("aria-hidden", "true");
+    track.appendChild(clone);
     var timer = null;
-    var paused = false;
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+    function runProgress() {
+      if (!progressBar) return;
+      progressBar.classList.remove("run");
+      void progressBar.offsetWidth; // restart the CSS animation
+      if (!reduceMotion.matches && !document.hidden) {
+        progressBar.classList.add("run");
+      }
+    }
     function show(index) {
-      current = (index + slides.length) % slides.length;
+      if (index >= slides.length) {
+        // Scroll forward onto the clone, then snap back to real slide 1.
+        current = 0;
+        track.style.transform = "translateX(-" + slides.length * 100 + "%)";
+        window.setTimeout(function () {
+          track.style.transition = "none";
+          track.style.transform = "translateX(0%)";
+          void track.offsetWidth;
+          track.style.transition = "";
+        }, 850);
+      } else if (index < 0) {
+        // Jump to the clone position, then scroll back to the last slide.
+        current = slides.length - 1;
+        track.style.transition = "none";
+        track.style.transform = "translateX(-" + slides.length * 100 + "%)";
+        void track.offsetWidth;
+        track.style.transition = "";
+        track.style.transform = "translateX(-" + current * 100 + "%)";
+      } else {
+        current = index;
+        track.style.transform = "translateX(-" + current * 100 + "%)";
+      }
       slides.forEach(function (slide, i) {
         var active = i === current;
         slide.classList.toggle("is-active", active);
@@ -130,40 +170,36 @@
           dot.removeAttribute("aria-current");
         }
       });
+      runProgress();
     }
     function stop() {
       if (timer) {
         window.clearInterval(timer);
         timer = null;
       }
+      if (progressBar) progressBar.classList.remove("run");
     }
     function start() {
       stop();
-      if (!reduceMotion.matches && !document.hidden && !paused) {
-        timer = window.setInterval(function () { show(current + 1); }, 5000);
+      if (!reduceMotion.matches && !document.hidden) {
+        timer = window.setInterval(function () { show(current + 1); }, SLIDE_MS);
+        runProgress();
       }
     }
-    function restart() { start(); }
 
     var prev = hero.querySelector("[data-slide-prev]");
     var next = hero.querySelector("[data-slide-next]");
-    if (prev) prev.addEventListener("click", function () { show(current - 1); restart(); });
-    if (next) next.addEventListener("click", function () { show(current + 1); restart(); });
+    if (prev) prev.addEventListener("click", function () { show(current - 1); start(); });
+    if (next) next.addEventListener("click", function () { show(current + 1); start(); });
     dots.forEach(function (dot) {
       dot.addEventListener("click", function () {
         show(parseInt(dot.getAttribute("data-slide-to"), 10) || 0);
-        restart();
+        start();
       });
     });
     hero.addEventListener("keydown", function (event) {
-      if (event.key === "ArrowLeft") { show(current - 1); restart(); }
-      if (event.key === "ArrowRight") { show(current + 1); restart(); }
-    });
-    hero.addEventListener("mouseenter", function () { paused = true; stop(); });
-    hero.addEventListener("mouseleave", function () { paused = false; start(); });
-    hero.addEventListener("focusin", function () { paused = true; stop(); });
-    hero.addEventListener("focusout", function (event) {
-      if (!hero.contains(event.relatedTarget)) { paused = false; start(); }
+      if (event.key === "ArrowLeft") { show(current - 1); start(); }
+      if (event.key === "ArrowRight") { show(current + 1); start(); }
     });
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) { stop(); } else { start(); }
@@ -211,7 +247,7 @@
     '<div class="cart-overlay" data-cart-overlay></div>' +
     '<aside class="cart-drawer" data-cart-drawer role="dialog" aria-modal="true" aria-label="Your cart" aria-hidden="true">' +
       '<div class="cart-head"><h2>Your cart</h2>' +
-      '<button class="cart-close" type="button" data-close-cart aria-label="Close cart">✕</button></div>' +
+      '<button class="cart-close" type="button" data-close-cart aria-label="Close cart"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>' +
       '<div class="cart-items" data-cart-items></div>' +
       '<div class="cart-foot" data-cart-foot>' +
         '<div class="cart-total-row"><span>Total</span><span data-cart-total>$0.00</span></div>' +
@@ -255,7 +291,7 @@
     });
     var keys = Object.keys(cart);
     if (!keys.length) {
-      itemsEl.innerHTML = '<div class="cart-empty"><span class="big" aria-hidden="true">🧺</span>' +
+      itemsEl.innerHTML = '<div class="cart-empty"><span class="big" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/></svg></span>' +
         '<p>Your cart is empty.</p><p><a href="products.html">Browse this season\u2019s harvest →</a></p></div>';
       footEl.style.display = "none";
     } else {
@@ -276,7 +312,7 @@
 
   var toastTimer = null;
   function showToast(msg) {
-    toast.textContent = msg;
+    toast.innerHTML = msg;
     toast.classList.add("show");
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(function () { toast.classList.remove("show"); }, 2600);
@@ -286,7 +322,7 @@
     if (!PRODUCTS[slug]) return;
     cart[slug] = Math.min(99, (cart[slug] || 0) + (qty || 1));
     save(); render(true);
-    showToast("✓ " + PRODUCTS[slug].name + " added to cart");
+    showToast('<svg class="icon-inline" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> ' + PRODUCTS[slug].name + ' added to cart');
   }
   document.querySelectorAll("[data-add-to-cart]").forEach(function (btn) {
     btn.addEventListener("click", function () {

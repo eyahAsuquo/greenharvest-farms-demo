@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="GreenHarvest Farms | Organic Vegetables, Eggs & Orchard Fruit">
 <meta property="og:description" content="GreenHarvest Farms is a fictional organic family farm selling seasonal vegetables, free-range eggs and orchard fruit direct to families, grocers and restaurants.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1495107334309-fcf20504a5ab?auto=format&fit=crop&w=1200&q=80">
+<meta property="og:image" content="https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=1200&q=80">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,10 +23,6 @@
 </script>
 </head>
 <body>
-<div class="topbar"><div class="container">
-<span>🌱 Farm shop open Tuesday–Saturday, 8am–5pm</span>
-<span>Wholesale &amp; restaurant enquiries: <a href="contact.html">talk to the farm</a></span>
-</div></div>
 <header class="site-header"><div class="container header-inner">
 <a class="logo" href="index.html" aria-label="GreenHarvest Farms home">
 <span class="logo-mark" aria-hidden="true">G</span>
@@ -39,8 +35,25 @@
 </nav></div></header>
 <main>
 
-<section class="hero">
-<div class="hero-media"><img src="https://images.unsplash.com/photo-1495107334309-fcf20504a5ab?auto=format&fit=crop&w=1800&q=80" alt="Green farm field under a large tree at sunset" fetchpriority="high"></div>
+<section class="hero" aria-roledescription="carousel" aria-label="Photos from the farm">
+<div class="hero-slider" id="hero-slider">
+<figure class="hero-slide is-active">
+<img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=1800&q=80" alt="Long rows of green crops stretching across a farm field at sunrise" fetchpriority="high">
+<figcaption>Crop rows at sunrise</figcaption>
+</figure>
+<figure class="hero-slide" aria-hidden="true">
+<img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=1800&q=80" alt="A hand tending young seedlings growing in a soil tray" loading="lazy">
+<figcaption>Seedlings, started by hand</figcaption>
+</figure>
+<figure class="hero-slide" aria-hidden="true">
+<img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=1800&q=80" alt="Farmers working a green field with a tractor beside flooded crop beds" loading="lazy">
+<figcaption>Working the fields</figcaption>
+</figure>
+<figure class="hero-slide" aria-hidden="true">
+<img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1800&q=80" alt="Freshly harvested carrots, cucumbers and chillies gathered in baskets" loading="lazy">
+<figcaption>Harvested fresh, sold direct</figcaption>
+</figure>
+</div>
 <div class="container"><div class="hero-inner">
 <p class="eyebrow">Organic · Family-run · Since 1998</p>
 <h1>Real food, grown slowly, <em>picked at its best.</em></h1>
@@ -50,6 +63,16 @@
 <a class="btn btn-light" href="contact.html">Book a farm visit</a>
 </div>
 <p class="hero-note">Farm shop open Tuesday–Saturday · Wholesale for restaurants &amp; grocers</p>
+<div class="hero-controls">
+<button class="hero-arrow" type="button" data-slide-prev aria-label="Previous farm photo">‹</button>
+<div class="hero-dots" role="tablist" aria-label="Choose farm photo">
+<button class="hero-dot is-active" type="button" data-slide-to="0" aria-label="Show photo 1: Crop rows at sunrise" aria-current="true"></button>
+<button class="hero-dot" type="button" data-slide-to="1" aria-label="Show photo 2: Seedlings, started by hand"></button>
+<button class="hero-dot" type="button" data-slide-to="2" aria-label="Show photo 3: Working the fields"></button>
+<button class="hero-dot" type="button" data-slide-to="3" aria-label="Show photo 4: Harvested fresh, sold direct"></button>
+</div>
+<button class="hero-arrow" type="button" data-slide-next aria-label="Next farm photo">›</button>
+</div>
 </div></div></section>
 
 <section class="proof" aria-label="Farm in numbers"><div class="container proof-grid">

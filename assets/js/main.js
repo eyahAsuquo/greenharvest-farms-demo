@@ -101,6 +101,81 @@
     });
   });
 
+  // Hero image slider (index.html): 4 agriculture slides, crossfade.
+  var hero = document.querySelector(".hero");
+  var slides = document.querySelectorAll(".hero-slide");
+  var dots = document.querySelectorAll(".hero-dot");
+  if (hero && slides.length > 1) {
+    var current = 0;
+    var timer = null;
+    var paused = false;
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function show(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach(function (slide, i) {
+        var active = i === current;
+        slide.classList.toggle("is-active", active);
+        if (active) {
+          slide.removeAttribute("aria-hidden");
+        } else {
+          slide.setAttribute("aria-hidden", "true");
+        }
+      });
+      dots.forEach(function (dot, i) {
+        var active = i === current;
+        dot.classList.toggle("is-active", active);
+        if (active) {
+          dot.setAttribute("aria-current", "true");
+        } else {
+          dot.removeAttribute("aria-current");
+        }
+      });
+    }
+    function stop() {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+    function start() {
+      stop();
+      if (!reduceMotion.matches && !document.hidden && !paused) {
+        timer = window.setInterval(function () { show(current + 1); }, 5000);
+      }
+    }
+    function restart() { start(); }
+
+    var prev = hero.querySelector("[data-slide-prev]");
+    var next = hero.querySelector("[data-slide-next]");
+    if (prev) prev.addEventListener("click", function () { show(current - 1); restart(); });
+    if (next) next.addEventListener("click", function () { show(current + 1); restart(); });
+    dots.forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        show(parseInt(dot.getAttribute("data-slide-to"), 10) || 0);
+        restart();
+      });
+    });
+    hero.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowLeft") { show(current - 1); restart(); }
+      if (event.key === "ArrowRight") { show(current + 1); restart(); }
+    });
+    hero.addEventListener("mouseenter", function () { paused = true; stop(); });
+    hero.addEventListener("mouseleave", function () { paused = false; start(); });
+    hero.addEventListener("focusin", function () { paused = true; stop(); });
+    hero.addEventListener("focusout", function (event) {
+      if (!hero.contains(event.relatedTarget)) { paused = false; start(); }
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { stop(); } else { start(); }
+    });
+    if (reduceMotion.addEventListener) {
+      reduceMotion.addEventListener("change", start);
+    }
+    show(0);
+    start();
+  }
+
   // Footer year
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());

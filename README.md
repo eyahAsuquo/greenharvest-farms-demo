@@ -15,9 +15,10 @@ variants, blank or utility pages.
 - **HTML5** — semantic, accessible markup, one file per page
 - **Modern CSS** — custom properties, grid/flexbox, fully responsive
   (`assets/css/styles.css`)
-- **Vanilla JavaScript** — mobile navigation, product filter, product gallery,
-  quantity stepper and demo-form confirmation (`assets/js/main.js`)
-- **Google Fonts** — Fraunces (display serif) + Inter (body)
+- **Vanilla JavaScript** — hero slider, mobile navigation, product filter,
+  quantity steppers, cart (localStorage) with WhatsApp checkout, scroll-reveal
+  animations and animated counters (`assets/js/main.js`)
+- **Google Fonts** — Sora (display/headings) + Manrope (body)
 - **Images** — Unsplash (`images.unsplash.com`), no binary files in the repo
 - **Hosting** — static, ready for GitHub Pages; no build step
 
@@ -28,10 +29,11 @@ WordPress/Elementor later.
 
 | Page | Purpose |
 | --- | --- |
-| `index.html` | Home — hero, proof stats, story, featured products, how it works, testimonials, farm-visit CTA |
+| `index.html` | Home — 4-slide agriculture hero slider, animated proof stats, marquee, story, featured products, how it works, testimonials, farm-visit CTA |
 | `about.html` | Farm story, values, family team, timeline, testimonials |
 | `products.html` | Product grid with category filter (vegetables, fruit, eggs, pantry) |
-| `product.html` | Product detail — heirloom tomatoes, photo gallery, size/quantity UI, specs, related products |
+| `product-<slug>.html` | One detail page per product (9) — image, price, quantity, add to cart, specs, related products |
+| `product.html` | Redirect stub to `product-heirloom-tomatoes.html` (old links keep working) |
 | `contact.html` | Order, wholesale and farm-visit enquiry form, opening hours, visitor info |
 
 ## Run locally
@@ -52,6 +54,12 @@ Push this folder to a repository and enable GitHub Pages on the default branch
 
 - GreenHarvest Farms is a fictional demo brand; prices, people and testimonials are
   illustrative.
-- All forms are **demos**: submitting shows an on-screen confirmation and sends nothing.
+- Cart persists in `localStorage`. Checkout shows a notice first, then opens
+  WhatsApp (`https://wa.me/15550123456?text=...`) with the order summary.
+  **Replace `15550123456` in `assets/js/main.js` (`WHATSAPP_NUMBER`) with the
+  farm's real WhatsApp number before going live.**
+- CSS/JS links carry a `?v=` version query and the hero has critical inline
+  stacking CSS, so a stale cached stylesheet can never stack the 4 hero
+  slides as full images. Bump the version when assets change.
 - Concept credit: inspired by the Ranchflow farm template by BRIX Templates.
   Photos via Unsplash.

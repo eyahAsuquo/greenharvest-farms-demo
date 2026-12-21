@@ -4,20 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GreenHarvest Farms | Organic Vegetables, Eggs & Orchard Fruit</title>
-<meta name="description" content="GreenHarvest Farms is a fictional organic family farm selling seasonal vegetables, free-range eggs and orchard fruit direct to families, grocers and restaurants.">
+<meta name="description" content="GreenHarvest Farms is an organic family farm selling seasonal vegetables, free-range eggs and orchard fruit direct to families, grocers and restaurants.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="GreenHarvest Farms | Organic Vegetables, Eggs & Orchard Fruit">
-<meta property="og:description" content="GreenHarvest Farms is a fictional organic family farm selling seasonal vegetables, free-range eggs and orchard fruit direct to families, grocers and restaurants.">
+<meta property="og:description" content="GreenHarvest Farms is an organic family farm selling seasonal vegetables, free-range eggs and orchard fruit direct to families, grocers and restaurants.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=1200&q=80">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=3">
+<style>
+/* Critical hero stacking: inline so a stale cached stylesheet can never
+   stack all 4 slides as full images down the page. */
+.hero{position:relative;overflow:hidden}
+.hero-slider{position:absolute;inset:0}
+.hero-slide{position:absolute;inset:0;margin:0;opacity:0;pointer-events:none}
+.hero-slide.is-active{opacity:1}
+.hero-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-inner{position:relative;z-index:2}
+</style>
+
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"GreenHarvest Farms",
-"description":"Fictional organic farm demo website selling seasonal vegetables, free-range eggs and orchard fruit.",
+"description":"Organic farm website selling seasonal vegetables, free-range eggs and orchard fruit.",
 "address":{"@type":"PostalAddress","addressLocality":"Willow Creek Valley"},
 "openingHours":["Tu-Fr 08:00-17:00","Sa 08:00-16:00"],"priceRange":"$$"}
 </script>
@@ -27,6 +38,9 @@
 <a class="logo" href="index.html" aria-label="GreenHarvest Farms home">
 <span class="logo-mark" aria-hidden="true">G</span>
 <span class="logo-text">GreenHarvest<small>Farms</small></span></a>
+<button class="cart-btn" type="button" data-open-cart aria-label="Open cart, 0 items">
+<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+<span class="cart-count" data-cart-count hidden>0</span></button>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
 <span></span><span></span><span></span></button>
 <nav class="main-nav" id="main-nav" aria-label="Main navigation">
@@ -76,11 +90,13 @@
 </div></div></section>
 
 <section class="proof" aria-label="Farm in numbers"><div class="container proof-grid">
-<div><strong>28</strong><span>years of family farming</span></div>
-<div><strong>40+</strong><span>seasonal crops each year</span></div>
-<div><strong>0</strong><span>synthetic sprays, ever</span></div>
-<div><strong>1,200+</strong><span>families fed every season</span></div>
+<div><strong data-count="28">28</strong><span>years of family farming</span></div>
+<div><strong data-count="40" data-suffix="+">40+</strong><span>seasonal crops each year</span></div>
+<div><strong data-count="0">0</strong><span>synthetic sprays, ever</span></div>
+<div><strong data-count="1200" data-suffix="+">1,200+</strong><span>families fed every season</span></div>
 </div></section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Fresh this week ✿ Heirloom tomatoes ✿ Free-range eggs ✿ Field strawberries ✿ Salad greens ✿ Orchard apples ✿ Picked to order ✿ </span><span>Fresh this week ✿ Heirloom tomatoes ✿ Free-range eggs ✿ Field strawberries ✿ Salad greens ✿ Orchard apples ✿ Picked to order ✿ </span></div></div>
 
 <section class="section"><div class="container split">
 <div class="split-media"><img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=1100&q=80" alt="Farm workers harvesting rows of green crops" loading="lazy">
@@ -103,21 +119,27 @@
 <h2>Featured from the fields</h2>
 <p class="lead" style="margin-inline:auto">A short list, on purpose. When a crop finishes, it leaves the shop until next season.</p></div>
 <div class="cards">
-<article class="card">
-<img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80" alt="Ripe heirloom tomatoes still on the vine" loading="lazy">
-<div class="card-body"><span class="card-tag">Vegetables</span><h3>Heirloom Tomatoes</h3><p>Vine-ripened and full of flavour — the tomato that reminds you what tomatoes are for.</p>
+<article class="card" data-category="vegetables" data-reveal>
+<a class="card-media" href="product-heirloom-tomatoes.html" aria-label="View Heirloom Tomatoes"><img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80" alt="Ripe heirloom tomatoes still on the vine" loading="lazy"></a>
+<div class="card-body"><span class="card-tag">Vegetables</span><h3><a href="product-heirloom-tomatoes.html">Heirloom Tomatoes</a></h3><p>Vine-ripened, thin-skinned and full of flavour. Our signature summer crop.</p>
 <div class="card-foot"><span class="price">$4.50 <small>/ kg</small></span>
-<a class="card-link" href="product.html" aria-label="View Heirloom Tomatoes">View →</a></div></div></article>
-<article class="card">
-<img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=800&q=80" alt="Hands holding a bowl of fresh brown eggs" loading="lazy">
-<div class="card-body"><span class="card-tag">Eggs & dairy</span><h3>Free-Range Eggs</h3><p>From hens that roam pasture all day. Deep golden yolks, gathered every morning.</p>
+<a class="card-link" href="product-heirloom-tomatoes.html" aria-label="View Heirloom Tomatoes">View →</a></div>
+<button class="btn btn-primary btn-add" type="button" data-add-to-cart="heirloom-tomatoes" aria-label="Add Heirloom Tomatoes to cart">Add to cart</button>
+</div></article>
+<article class="card" data-category="eggs" data-reveal>
+<a class="card-media" href="product-free-range-eggs.html" aria-label="View Free-Range Eggs"><img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=800&q=80" alt="Hands holding a bowl of fresh brown eggs" loading="lazy"></a>
+<div class="card-body"><span class="card-tag">Eggs</span><h3><a href="product-free-range-eggs.html">Free-Range Eggs</a></h3><p>Pasture-raised hens, gathered daily. Deep golden yolks, honest sizes.</p>
 <div class="card-foot"><span class="price">$6.00 <small>/ dozen</small></span>
-<a class="card-link" href="products.html" aria-label="View Free-Range Eggs">View →</a></div></div></article>
-<article class="card">
-<img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=800&q=80" alt="Fresh red strawberries piled together" loading="lazy">
-<div class="card-body"><span class="card-tag">Fruit</span><h3>Field Strawberries</h3><p>Picked ripe, never chilled for days. Sweet enough to eat straight from the punnet.</p>
+<a class="card-link" href="product-free-range-eggs.html" aria-label="View Free-Range Eggs">View →</a></div>
+<button class="btn btn-primary btn-add" type="button" data-add-to-cart="free-range-eggs" aria-label="Add Free-Range Eggs to cart">Add to cart</button>
+</div></article>
+<article class="card" data-category="fruit" data-reveal>
+<a class="card-media" href="product-field-strawberries.html" aria-label="View Field Strawberries"><img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=800&q=80" alt="Fresh red strawberries piled together" loading="lazy"></a>
+<div class="card-body"><span class="card-tag">Fruit</span><h3><a href="product-field-strawberries.html">Field Strawberries</a></h3><p>Picked ripe in the field, never chilled for days. Eat them the same day.</p>
 <div class="card-foot"><span class="price">$5.25 <small>/ punnet</small></span>
-<a class="card-link" href="products.html" aria-label="View Field Strawberries">View →</a></div></div></article>
+<a class="card-link" href="product-field-strawberries.html" aria-label="View Field Strawberries">View →</a></div>
+<button class="btn btn-primary btn-add" type="button" data-add-to-cart="field-strawberries" aria-label="Add Field Strawberries to cart">Add to cart</button>
+</div></article>
 </div>
 <p style="text-align:center;margin-top:2.2rem"><a class="btn btn-primary" href="products.html">See all products</a></p>
 </div></section>
@@ -163,11 +185,11 @@
 <a class="logo" href="index.html" aria-label="GreenHarvest Farms home">
 <span class="logo-mark" aria-hidden="true">G</span>
 <span class="logo-text" style="color:#fff">GreenHarvest<small>Farms</small></span></a>
-<p style="margin-top:1rem">A fictional organic farm growing seasonal vegetables, free-range eggs and orchard fruit — direct from our fields to your family table.</p>
+<p style="margin-top:1rem">An organic farm growing seasonal vegetables, free-range eggs and orchard fruit — direct from our fields to your family table.</p>
 </div>
 <div><h3>Explore</h3><ul class="footer-links">
 <li><a href="index.html">Home</a></li><li><a href="about.html">About the farm</a></li>
-<li><a href="products.html">Products</a></li><li><a href="product.html">Heirloom tomatoes</a></li>
+<li><a href="products.html">Products</a></li><li><a href="product-heirloom-tomatoes.html">Heirloom tomatoes</a></li>
 <li><a href="contact.html">Contact &amp; visits</a></li></ul></div>
 <div><h3>Farm shop</h3><ul class="footer-links">
 <li>Tuesday–Friday: 8am–5pm</li><li>Saturday: 8am–4pm</li>
@@ -177,9 +199,9 @@
 <li><a href="contact.html">Restaurant supply</a></li><li><a href="contact.html">Send a message</a></li></ul></div>
 </div>
 <div class="footer-bottom">
-<p>© <span id="year">2026</span> GreenHarvest Farms — a fictional demo brand. Concept redesign inspired by the Ranchflow farm template by BRIX Templates. Demo forms do not send messages.</p>
+<p>© <span id="year">2026</span> GreenHarvest Farms. All rights reserved.</p>
 <p>Photos: Unsplash</p>
 </div></div></footer>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=3"></script>
 </body>
 </html>

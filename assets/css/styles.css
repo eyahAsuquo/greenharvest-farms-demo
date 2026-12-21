@@ -530,11 +530,7 @@ body.cart-open{overflow:hidden}
 .hero-slide img{width:100%;height:100%;object-fit:cover;display:block}
 .hero-slide.is-active img{animation:kenburns 4.6s ease forwards}
 .hero-arrow{width:42px;height:42px;font-size:1rem}
-.hero-progress{margin-top:1.1rem;width:min(220px,60%);height:3px;border-radius:999px;
   background:rgba(255,255,255,.28);overflow:hidden}
-.hero-progress span{display:block;height:100%;width:0;background:#f6c98a;border-radius:999px}
-.hero-progress span.run{animation:heroProgress 4s linear forwards}
-@keyframes heroProgress{from{width:0}to{width:100%}}
 
 /* Tablet/mobile: logo left, cart + hamburger together at right */
 @media (max-width:900px){
@@ -555,6 +551,4 @@ body.cart-open{overflow:hidden}
    progress bar alive even though other motion is reduced. */
 @media (prefers-reduced-motion:reduce){
   .hero-track{transition:transform .8s cubic-bezier(.22,.9,.3,1) !important}
-  .hero-progress{display:block}
-  .hero-progress span.run{animation:heroProgress 4s linear forwards !important}
-}
+    }

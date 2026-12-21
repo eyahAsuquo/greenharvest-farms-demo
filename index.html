@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=5">
+<link rel="stylesheet" href="assets/css/styles.css?v=6">
 <style>
 /* Critical hero slider structure: inline so a stale cached stylesheet
    can never stack all 4 slides as full images down the page. */
@@ -87,7 +87,6 @@
 </div>
 <button class="hero-arrow" type="button" data-slide-next aria-label="Next farm photo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
 </div>
-<div class="hero-progress" aria-hidden="true"><span id="hero-progress-bar"></span></div>
 </div></div></section>
 
 <section class="proof" aria-label="Farm in numbers"><div class="container proof-grid">
@@ -205,25 +204,18 @@
 </div></div></footer>
 <script>
 /* Hero slider autoplay — inline and unconditional (Asuquo's directive):
-   advances every 4s regardless of reduced-motion, hover, or main.js. */
+   advances every 7s regardless of reduced-motion, hover, or main.js. */
 (function () {
   var hero = document.querySelector(".hero");
   var track = document.getElementById("hero-track");
   var slides = document.querySelectorAll(".hero-slide");
   var dots = document.querySelectorAll(".hero-dot");
-  var bar = document.getElementById("hero-progress-bar");
   if (!hero || !track || slides.length < 2) return;
-  var MS = 4000, current = 0, timer = null;
+  var MS = 7000, current = 0, timer = null;
   var clone = slides[0].cloneNode(true);
   clone.classList.remove("is-active");
   clone.setAttribute("aria-hidden", "true");
   track.appendChild(clone);
-  function progress() {
-    if (!bar) return;
-    bar.classList.remove("run");
-    void bar.offsetWidth;
-    bar.classList.add("run");
-  }
   function show(index) {
     if (index >= slides.length) {
       current = 0;
@@ -257,12 +249,10 @@
       if (dActive) dots[j].setAttribute("aria-current", "true");
       else dots[j].removeAttribute("aria-current");
     }
-    progress();
   }
   function restart() {
     if (timer) clearInterval(timer);
     timer = setInterval(function () { show(current + 1); }, MS);
-    progress();
   }
   var prev = hero.querySelector("[data-slide-prev]");
   var next = hero.querySelector("[data-slide-next]");
@@ -287,6 +277,6 @@
   restart();
 })();
 </script>
-<script src="assets/js/main.js?v=5"></script>
+<script src="assets/js/main.js?v=6"></script>
 </body>
 </html>

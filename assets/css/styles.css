@@ -379,17 +379,17 @@ h1,h2,h3{letter-spacing:-.02em;font-weight:700}
 }
 
 /* Hero Ken Burns */
-.hero-slide.is-active img{animation:kenburns 6.5s ease forwards}
-@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09)}}
+.hero-slide.is-active img{animation:kenburns 7s ease-out forwards}
+@keyframes kenburns{from{transform:scale(1.14)}to{transform:scale(1.02)}}
 .hero-slide figcaption{animation:captionIn .8s ease both}
 @keyframes captionIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* Marquee strip */
-.marquee{background:var(--amber);color:var(--green-900);overflow:hidden;padding:.65rem 0}
-.marquee-track{display:flex;width:max-content;animation:marquee 26s linear infinite;
-  font-family:"Sora",sans-serif;font-weight:700;letter-spacing:.02em;white-space:nowrap}
-.marquee-track span{padding-right:.5rem}
-.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee{background:var(--amber);color:var(--green-900);overflow:hidden;padding:.55rem 0}
+.marquee-track{display:flex;width:max-content;animation:marquee 18s linear infinite;
+  font-family:"Sora",sans-serif;font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.marquee-track>span{display:flex;align-items:center;gap:2.75rem;padding-right:2.75rem}
+.mq-dot{flex:none}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
 /* Scroll reveal (class added by JS only) */
@@ -484,7 +484,7 @@ body.cart-open{overflow:hidden}
 .toast.show{transform:translate(-50%,0)}
 
 @media (prefers-reduced-motion:reduce){
-  .marquee-track,.hero-slide.is-active img,.hero-slide figcaption,.cart-count.bump{animation:none !important}
+  .hero-slide.is-active img,.hero-slide figcaption,.cart-count.bump{animation:none !important}
   .reveal{opacity:1;transform:none;transition:none}
   .card:hover,.step:hover,.quote:hover,.value:hover,.member:hover,.btn:hover{transform:none}
   .card:hover .card-media img,.gallery-main:hover img{transform:none}
@@ -525,10 +525,10 @@ body.cart-open{overflow:hidden}
 
 /* Hero: horizontal sliding track (auto-scrolls every 4s) */
 .hero-slider{overflow:hidden}
-.hero-track{display:flex;height:100%;transition:transform .8s cubic-bezier(.22,.9,.3,1);will-change:transform}
+.hero-track{display:flex;height:100%;transition:transform 1.6s cubic-bezier(.22,.9,.3,1);will-change:transform}
 .hero-slide{position:relative;inset:auto;flex:0 0 100%;opacity:1;pointer-events:auto;overflow:hidden}
 .hero-slide img{width:100%;height:100%;object-fit:cover;display:block}
-.hero-slide.is-active img{animation:kenburns 4.6s ease forwards}
+.hero-slide.is-active img{animation:kenburns 7s ease-out forwards}
 .hero-arrow{width:42px;height:42px;font-size:1rem}
   background:rgba(255,255,255,.28);overflow:hidden}
 
@@ -550,5 +550,8 @@ body.cart-open{overflow:hidden}
    including under prefers-reduced-motion — keep its transition and
    progress bar alive even though other motion is reduced. */
 @media (prefers-reduced-motion:reduce){
-  .hero-track{transition:transform .8s cubic-bezier(.22,.9,.3,1) !important}
+  .hero-track{transition:transform 1.6s cubic-bezier(.22,.9,.3,1) !important}
     }
+
+.hero{animation:heroIn 1.8s ease both}
+@keyframes heroIn{from{opacity:.25}to{opacity:1}}
